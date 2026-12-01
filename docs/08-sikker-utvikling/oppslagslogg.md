@@ -106,13 +106,13 @@ Extention attributter
 
 - MERK! - Dersom dproc og sproc er like, trenger det selvsagt ikke logges til begge.
 
-Her er attributter reservert til intern bruk. ( Skal ikke benyttes av utviklere )
+Her er attributter reservert til intern bruk. ( Skal ikke benyttes av utviklere, berikes automatisk )
 
-| Type          | Attributt | Label Attributt | Datatype |
-| ------------- | --------- | --------------- | -------- |
-| Custom String | Cs1       | Cs1Label        | String   |
-| Custom String | Cs2       | Cs2Label        | String   |
-| Custom String | Cs4       | Cs4Label        | String   |
+| Type          | Attributt | Label Attributt | Brukes til                        | Datatype |
+| ------------- | --------- | --------------- |-----------------------------------|---------|
+| Custom String | Cs1       | Cs1Label        | Medarbeiders enhet (f.eks. 2990)  | String  |
+| Custom String | Cs2       | Cs2Label        | (Borgers geografiske tilhørighet) | String  |
+| Custom String | Cs4       | Cs4Label        | Navn på medarbeiders enhet        | String  |
 
 Her er attributter ledige til bruk ( Fritt frem for loggverdig innhold, bruk label for å beskrive hva det er, og den andre for verdien )
 
