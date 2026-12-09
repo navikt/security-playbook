@@ -1,6 +1,6 @@
 ---
 title: Oppslagslogg (auditlogging av oppslag)
-description: Innsyn uten synsing 👀.
+description: Innsyn uten synsing.
 ---
 
 ## Hva er logg av oppslag på personopplysninger?

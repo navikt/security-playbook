@@ -1,6 +1,6 @@
 ---
 title: Statisk kodeanalyse
-description: 🤖 Du trenger ikke myse med statisk kodeanalyse.
+description: Du trenger ikke myse med statisk kodeanalyse.
 ---
 
 Statisk analyse (<abbr title="Static Application Securiy Testing">SAST</abbr>) kan være nyttig for å oppdage feil i egen kode.

@@ -1,16 +1,16 @@
-# Security Playbook 🔐
+# Security Playbook
 
 > «Hvordan vi utvikler sikker software i Nav IT»
 
 Playbooken er helt åpen for verden, men innholdet er primært laget av og for utviklere i Nav. [Sikkerhet Nav](https://sikkerhet.nav.no)
 
-## Hvem kan bidra? 🤔
+## Hvem kan bidra?
 
-Alle! 🥳 Utviklere i Nav har full skrivetilgang til koden, og kan selv endre alt.
-For andre er det bare å sende inn en Pull Request! 😀
+Alle! Utviklere i Nav har full skrivetilgang til koden, og kan selv endre alt.
+For andre er det bare å sende inn en Pull Request!
 
 Innholdet har kun verdi dersom det holdes oppdatert og relevant,
-så det er viktig at det er så lav terskel som mulig å komme med oppdateringer. 💪
+så det er viktig at det er så lav terskel som mulig å komme med oppdateringer.
 
 ### Hvem er målgruppen?
 
@@ -20,9 +20,9 @@ Utviklere og andre som driver med sikkerhet i produktutvikling i Nav er hovedmå
 
 Nei, ikke direkte. Playbooken er tilgjengelig for hele verden, så ikke-offentlig informasjon må holdes utenfor. Men det er greit å lenke videre til interne sider bak innlogging fra playbooken!
 
-### Har du flere spørsmål? 🙋
+### Har du flere spørsmål?
 
-Still gjerne spørsmål om playbooken i Slack-kanalen `#security-champion` 😃
+Still gjerne spørsmål om playbooken i Slack-kanalen `#security-champion`
 
 ## Utvikling
 

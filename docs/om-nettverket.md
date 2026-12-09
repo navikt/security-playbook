@@ -1,5 +1,5 @@
 ---
-title: Om nettverket 🌐
+title: Om nettverket
 description: Beskrivelse av «Security Champions»-nettverket i Nav IT
 hide_table_of_contents: true
 sidebar_position: 5
@@ -25,7 +25,7 @@ Spør om Security Champions Meetup i [#security-champion](https://nav-it.slack.c
 
 - Skape samhold mellom security champions
 - Dele kunnskap og erfaring på tvers og gi faglig påfyll
-- Ha det gøy! 😊
+- Ha det gøy!
 
 **Beskrivelse**
 

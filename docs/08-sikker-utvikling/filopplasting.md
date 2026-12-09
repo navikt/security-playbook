@@ -1,6 +1,6 @@
 ---
 title: Opplasting av filer
-description: 🗂 Håndtering av filer når du først tviler
+description: Håndtering av filer når du først tviler.
 ---
 
 I selvbetjeningsløsningene er det ofte behov for å laste opp dokumentasjon i form av dokumenter. Hvordan skal man sørge for at disse dokumentene ikke inneholder noe skadelig?

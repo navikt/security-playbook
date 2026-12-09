@@ -1,6 +1,6 @@
 ---
 title: Github best practices
-description: Orden i repo gir ro i sjela ✨.
+description: Orden i repo gir ro i sjela.
 ---
 import CollapsibleSection from '@site/src/components/CollapsibleSection';
 

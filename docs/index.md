@@ -1,5 +1,5 @@
 ---
-title: Introduksjon ⭐
+title: Introduksjon
 description: Beskribelse av hvilket innhold playbooken inneholder.
 hide_table_of_contents: false
 sidebar_position: 1
@@ -13,7 +13,7 @@ Vi forsøker hardt å holde denne playbooken så åpen som mulig, men av og til 
 
 ## Hva finner du her?
 
-### 1. Hjelp med konkrete sikkerhetsoppgaver ✅
+### 1. Hjelp med konkrete sikkerhetsoppgaver
 
 Det du trenger i det daglige. For eksempel:
 
@@ -21,17 +21,17 @@ Det du trenger i det daglige. For eksempel:
 - [Finne ut hvem du kan kontakte for sikkerhetsspørsmål](/docs/lenker)
 - [Tips til gjennomføring av trusselmodellering](/docs/sikker-utvikling/trusselmodellering)
 
-### 2. Informasjon om det du kanskje ikke har hørt om 💭
+### 2. Informasjon om det du kanskje ikke har hørt om
 
 På siden [«Sikker utvikling i Nav IT»](/docs/sikker-utvikling) finner du en oversikt over temaer som burde være interessante for alle produktteam. Det anbefales å titte innom alle sammen, og spesielt hvis det er noe du ikke har hørt om før!
 
-### 3. Fellesskap 💖
+### 3. Fellesskap
 
 Det arrangeres jevnlige [samlinger, kurs og foredrag](/docs/events/). Målet er å bli kjent for å lettere lære av hverandre og bygge Norges beste og hyggeligste sikkerhetsmiljø!
 
 ## Forslag, kommentarer, eller feil?
 
-Hjelp til med å gjøre playbooken enda bedre for neste besøkende! 🥰
+Hjelp til med å gjøre playbooken enda bedre for neste besøkende!
 
 Innholdet i playbooken er drevet av deg! Vi oppfordrer sterkt til å komme med forbedringer selv i [GitHub-repoet](https://github.com/navikt/security-playbook), men det går ellers an å si ifra i [#security-champion-kanalen](https://nav-it.slack.com/archives/CN8N938K1), eller ta direkte kontakt med oss i [AppSec](https://teamkatalogen.nav.no/team/02ed767d-ce01-49b5-9350-ee4c984fd78f).
 

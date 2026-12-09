@@ -1,6 +1,6 @@
 ---
 title: Dynamisk analyse
-description: 🕵️ Testing av dynamikk helt uten folkeskikk.
+description: Testing av dynamikk helt uten folkeskikk.
 ---
 
 ![hacker](/img/haxor.webp)

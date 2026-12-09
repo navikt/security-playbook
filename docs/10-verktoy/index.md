@@ -1,5 +1,5 @@
 ---
-title: Verktøy 🧰
+title: Verktøy
 hide_table_of_contents: true
 ---
 
