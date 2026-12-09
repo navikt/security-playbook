@@ -1,6 +1,6 @@
 ---
 title: NAIS Console & Dependency-Track
-description: 🔍 Analyseverktøy for å identifisere og redusere risikoer i programvaren din.
+description: Analyseverktøy for å identifisere og redusere risikoer i programvaren din.
 tags:
   - tredjepartskode
   - containere
@@ -15,13 +15,13 @@ tags:
 
 ## NAIS Console
 
-🌐 [NAIS Console](https://doc.nais.io/operate/console/index.html) er et webbasert grensesnitt som lar brukere administrere og overvåke ressurser på NAIS. Her kan team enkelt finne informasjon om sine applikasjoner, ressursbruk, tilstand og sårbarheter. Dette gir en effektiv måte å holde oversikt over sårbarheter og sikre at teamet tar nødvendige tiltak for å beskytte applikasjonene.
+[NAIS Console](https://doc.nais.io/operate/console/index.html) er et webbasert grensesnitt som lar brukere administrere og overvåke ressurser på NAIS. Her kan team enkelt finne informasjon om sine applikasjoner, ressursbruk, tilstand og sårbarheter. Dette gir en effektiv måte å holde oversikt over sårbarheter og sikre at teamet tar nødvendige tiltak for å beskytte applikasjonene.
 
-📊 Teamene har også en indikator som viser hvor godt de dekker sårbarheter for alle sine applikasjoner.
+Teamene har også en indikator som viser hvor godt de dekker sårbarheter for alle sine applikasjoner.
 
-🛠️ NAIS Console henter sårbarhetsdata fra [Dependency-Track](#dependency-track), en avansert analyseplattform som hjelper organisasjoner med å identifisere og redusere risikoer i både programvaren de bruker og utvikler.
+NAIS Console henter sårbarhetsdata fra [Dependency-Track](#dependency-track), en avansert analyseplattform som hjelper organisasjoner med å identifisere og redusere risikoer i både programvaren de bruker og utvikler.
 
-🖋️ Signering, attestering og skanning av Docker-images er en del av [SLSA-rammeverket](#slsa---supply-chain-levels-for-software-artifacts), og Dependency-Track er et kraftig verktøy som hjelper team med å oppfylle disse kravene. 🚀
+Signering, attestering og skanning av Docker-images er en del av [SLSA-rammeverket](#slsa---supply-chain-levels-for-software-artifacts), og Dependency-Track er et kraftig verktøy som hjelper team med å oppfylle disse kravene.
 
 Skjermbildet nedenfor er et eksempel på hvordan NAIS Console viser sårbarheter, der _rødt indikerer sårbarheter som må håndteres_, samt en total _risikoscore_ basert på antallet sårbarheter. _Coverage_ viser hvor godt teamet dekker sårbarheter for alle sine applikasjoner.
 
@@ -48,15 +48,15 @@ For å komme i gang med identifisering av sårbarheter i NAIS Console og Depende
 Det er et sikkerhetsrammeverk, i hovedsak en sjekkliste som består av standarder og kontroller med mål om å forhindre manipulasjon, forbedre integriteten, og sikre både pakker og infrastruktur.
 Når man arbeider med SLSA og bruker Dependency-Track, kan man få hjelpe med følgende:
 
-🧩 **Identifisere Komponenter og Avhengigheter**
+**Identifisere Komponenter og Avhengigheter**
 
 NAIS console i sammarbeid med Dependency-Track gir en detaljert oversikt over alle komponentene og avhengighetene i programvaren til team ved hjelp av Software Bill of Materials (SBOM). Dette hjelper team med å forstå hva programvaren er bygget av, noe som er viktig for å oppfylle SLSA-kravene om å ha oversikt over alle programvarekomponenter.
 
-🛡️ **Forbedre Integritet**
+**Forbedre Integritet**
 
 Ved å signere og attestere Docker-images, kan team forbedre integriteten til programvaren. Dependency-Track hjelper team med å oppdage endringer eller potensielle sikkerhetstrusler som kan påvirke integriteten til programvaren.
 
-🏗️ **Sikre Forsyningskjeden**
+**Sikre Forsyningskjeden**
 
 Dependency-Track bidrar til å sikre forsyningskjeden ved å gi verktøy for å spore og evaluere risikoer knyttet til tredjeparts komponenter, i tråd med SLSA-kravene.
 

@@ -1,6 +1,6 @@
 ---
 title: Hemmeligheter
-description: En lekket nøkkel er skjemmelig, så hold den hemmelig 🔒.
+description: En lekket nøkkel er skjemmelig, så hold den hemmelig.
 ---
 
 Alle systemer har informasjon de trenger å holde hemmelig. Dette er ting som passord og nøkler, men også tokens, konfigurasjon og andre verdier som ikke skal på avveie.

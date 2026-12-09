@@ -1,6 +1,6 @@
 ---
 title: Valg av baseimage
-description: Grunnmuren avgjør huset, velger du feil blir det bare gruset 🏠.
+description: Grunnmuren avgjør huset, velger du feil blir det bare gruset.
 tags:
   - containere
 ---
@@ -34,7 +34,7 @@ Mange tror at det er vanskelig og/eller veldig tidkrevende å migrere over til n
 <details>
 <summary>Sertifikater til FSS web proxy m/venner</summary>
 <p>
-  Disse sertifikatene injiseres automatisk fra plattformen inn i poden din, du trenger ikke å gjøre noe som helst 😎
+  Disse sertifikatene injiseres automatisk fra plattformen inn i poden din, du trenger ikke å gjøre noe som helst
 </p>
 </details>
 

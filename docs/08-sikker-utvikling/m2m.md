@@ -1,6 +1,6 @@
 ---
 title: Maskin til maskin-kommunikasjon
-description: 🤖 - 🤖.
+description: Skal en tjeneste slippe inn, må den vise identiteten sin.
 ---
 
 ## Rise of the machines
