@@ -1,6 +1,6 @@
 ---
 title: Lenker
-description: Nettets snarveier kan bite
+description: Nettets snarveier kan bite.
 sidebar_position: 12
 ---
 
