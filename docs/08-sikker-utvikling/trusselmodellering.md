@@ -1,6 +1,6 @@
 ---
 title: Trusselmodellering
-description: 🪖 Det meste går bra, så lenge du først har sagt ja.
+description: Det meste går bra, så lenge du først har sagt ja.
 ---
 
 _Trusselmodellering_ er prosessen med å systematisk identifisere, forstå og finne tiltak mot sikkerhetstrusler i
@@ -13,7 +13,7 @@ forstå følgende:
 
 - hvorfor trusselmodellering er nyttig
 - hvordan man kan gjennomføre trusselmodellering
-- hva man kan forvente å få ut av en trusselmodelleringssesjon (puh!) 💪
+- hva man kan forvente å få ut av en trusselmodelleringssesjon (puh!)
 
 :::note Trusselmodelleringens fire spørsmål
 

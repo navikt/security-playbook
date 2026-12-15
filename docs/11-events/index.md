@@ -1,5 +1,5 @@
 ---
-title: Events 🎉
+title: Arrangementer
 pagination_next: wordlist
 ---
 

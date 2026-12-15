@@ -1,6 +1,6 @@
 ---
 title: ROS i TryggNok
-description: ✅TryggNok, faktisk nok.
+description: TryggNok, faktisk nok.
 ---
 
 ## Risikovurderinger for team

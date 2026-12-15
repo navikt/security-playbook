@@ -19,7 +19,7 @@ function topic(id) {
 function secureDevelopment(items = topicIds.map(topic)) {
   return {
     type: "category",
-    label: "Sikker utvikling i Nav IT 🔒",
+    label: "Sikker utvikling i Nav IT",
     link: { type: "doc", id: "sikker-utvikling/index" },
     items,
   };

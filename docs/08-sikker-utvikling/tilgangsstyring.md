@@ -1,6 +1,6 @@
 ---
 title: Tilgangsstyring
-description: 💂 Hvem som slipper inn bør være på toppen av ditt sinn.
+description: Hvem som slipper inn bør være på toppen av ditt sinn.
 ---
 
 ![You shall not pass!](../../static/img/You-Shall-Not-Pass.png)

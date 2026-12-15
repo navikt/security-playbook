@@ -1,6 +1,6 @@
 ---
 title: Auditlogging av databaseendringer
-description: Endringer er bra, så lenge vi vet hvem som har gjort hva 🔎.
+description: Endringer er bra, så lenge vi vet hvem som har gjort hva.
 ---
 
 ## Hvorfor auditlogge databaseendringer ?

@@ -1,9 +1,9 @@
 ---
-title: Sikker utvikling i Nav IT 🔒
+title: Sikker utvikling i Nav IT
 hide_table_of_contents: true
 ---
 
-# Kom i gang 🚀
+# Kom i gang
 
 Her finner du råd om sikkerhet i utvikling og drift, gruppert etter tema.
 Er du ny, kan du følge rekkefølgen nedenfor. Bruk ellers oversikten til å finne

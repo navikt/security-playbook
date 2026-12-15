@@ -1,6 +1,6 @@
 ---
 title: Beredskap
-description: Øv på det som kan skje, før alt detter ned 🚨.
+description: Øv på det som kan skje, før alt detter ned.
 ---
 
 # Beredskap
