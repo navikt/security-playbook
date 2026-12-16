@@ -5,6 +5,7 @@ import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import styles from "./index.module.css";
 import HomepageFeatures from "../components/HomepageFeatures";
+import HomepageSkipTarget from "../components/HomepageSkipTarget";
 
 function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
@@ -34,14 +35,15 @@ function HomepageHeader() {
 
 export default function Home() {
   const { siteConfig } = useDocusaurusContext();
+  const mainId = "homepage-main";
   return (
-    <Layout
-      description={siteConfig.tagline}
-    >
-      <HomepageHeader />
-      <main>
-        <HomepageFeatures />
-      </main>
-    </Layout>
+    <HomepageSkipTarget.Provider value={mainId}>
+      <Layout description={siteConfig.tagline}>
+        <main id={mainId} tabIndex={-1}>
+          <HomepageHeader />
+          <HomepageFeatures />
+        </main>
+      </Layout>
+    </HomepageSkipTarget.Provider>
   );
 }
