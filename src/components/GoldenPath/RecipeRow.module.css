@@ -42,7 +42,7 @@
 }
 
 .arrow {
-  color: var(--ifm-color-primary);
+  color: var(--ifm-link-color);
   text-decoration: none;
   display: flex;
   align-items: center;
