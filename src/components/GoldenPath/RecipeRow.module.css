@@ -1,25 +1,35 @@
 .row {
+  --number-column: 36px;
+  --column-gap: 20px;
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) minmax(320px, 1.3fr) 108px;
-  gap: 20px;
+  grid-template-columns: var(--number-column) minmax(0, 1fr) minmax(
+      320px,
+      1.3fr
+    ) 108px;
+  gap: 20px var(--column-gap);
   padding: 22px 4px;
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
   align-items: start;
 }
 
 .num {
+  position: absolute;
+  inset-inline-end: calc(100% + var(--column-gap));
+  top: 6px;
+  width: var(--number-column);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   font-size: 14px;
   color: var(--ifm-color-emphasis-500);
-  padding-top: 6px;
 }
 
 .body {
+  grid-column: 2;
   min-width: 0;
 }
 
 .short {
+  position: relative;
   font-size: 17px;
   font-weight: 600;
   margin: 0 0 6px;
@@ -98,47 +108,30 @@
 
 @media (max-width: 996px) {
   .row {
-    grid-template-columns: 36px minmax(0, 1fr) 108px;
-    grid-template-areas:
-      "num body arrow"
-      ". snip arrow";
-    gap: 12px 16px;
+    --column-gap: 16px;
+    grid-template-columns: var(--number-column) minmax(0, 1fr);
+    row-gap: 12px;
   }
 
-  .num {
-    grid-area: num;
-  }
-
-  .body {
-    grid-area: body;
-  }
-
-  .snippets {
-    grid-area: snip;
+  .snippets,
+  .arrow {
+    grid-column: 2;
   }
 
   .arrow {
-    grid-area: arrow;
-    align-self: center;
+    justify-self: start;
   }
 }
 
 @media (max-width: 600px) {
   .row {
+    --number-column: 28px;
+    --column-gap: 12px;
     padding: 18px 0;
-    grid-template-columns: 28px minmax(0, 1fr);
-    grid-template-areas:
-      "num body"
-      ". snip"
-      ". arrow";
-    gap: 10px 12px;
+    row-gap: 10px;
   }
 
   .short {
     font-size: 16px;
-  }
-
-  .arrow {
-    justify-self: start;
   }
 }
