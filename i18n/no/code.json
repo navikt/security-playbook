@@ -171,6 +171,12 @@
     "message": "Hopp til hovedinnhold",
     "description": "The skip to content label used for accessibility, allowing to rapidly navigate to main content with keyboard tab/enter navigation"
   },
+  "playbook.docs.skipToTableOfContents": {
+    "message": "Hopp til innholdsfortegnelsen"
+  },
+  "playbook.docs.tableOfContents": {
+    "message": "Innholdsfortegnelse"
+  },
   "theme.TOCCollapsible.toggleButtonLabel": {
     "message": "På denne siden",
     "description": "The label used by the button on the collapsible TOC component"

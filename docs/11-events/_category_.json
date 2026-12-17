@@ -1,3 +1,4 @@
 {
-  "label": "Arrangementer"
+  "label": "Arrangementer",
+  "customProps": { "sidebarOverviewLinkOnly": true }
 }

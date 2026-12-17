@@ -15,6 +15,40 @@
   --ifm-color-primary-lighter: rgb(102, 212, 189);
   --ifm-color-primary-lightest: rgb(146, 224, 208);
   --ifm-code-font-size: 95%;
+  --ifm-link-color: #405e67;
+  --ifm-navbar-link-hover-color: var(--ifm-link-color);
+  --ifm-menu-color-active: var(--ifm-link-color);
+  --ifm-pagination-color-active: var(--ifm-link-color);
+}
+
+/* The footer uses a dark surface in both themes. */
+[data-theme="dark"],
+.footer--dark {
+  --ifm-link-color: #a8cbd3;
+}
+
+.footer--dark {
+  --ifm-link-hover-color: var(--ifm-link-color);
+  --ifm-footer-link-hover-color: var(--ifm-link-color);
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link:hover code,
+.table-of-contents__link--active,
+.table-of-contents__link--active code {
+  color: var(--ifm-link-color);
+}
+
+:where(.markdown, .footer__copyright, p)
+  a:where(
+    [href]:not(
+      .button,
+      .hash-link,
+      .table-of-contents__link,
+      .theme-doc-card-container
+    )
+  ) {
+  --ifm-link-decoration: underline;
 }
 
 .docusaurus-highlight-code-line {

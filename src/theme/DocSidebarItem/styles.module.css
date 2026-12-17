@@ -1,0 +1,4 @@
+.activeSection > :global(.menu__link) {
+  color: var(--ifm-menu-color-active);
+  background-color: var(--ifm-menu-color-background-active);
+}

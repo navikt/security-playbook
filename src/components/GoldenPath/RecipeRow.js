@@ -9,12 +9,13 @@ export default function RecipeRow({ practice, index }) {
 
   return (
     <li className={styles.row}>
-      <span className={styles.num} aria-hidden="true">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
       <div className={styles.body}>
-        <h3 className={styles.short}>{short}</h3>
+        <h2 className={styles.short}>
+          <span className={styles.num}>
+            {String(index + 1).padStart(2, "0")}
+          </span>{" "}
+          {short}
+        </h2>
         <p className={styles.why}>{why}</p>
         <CategoryChip cat={cat} />
       </div>

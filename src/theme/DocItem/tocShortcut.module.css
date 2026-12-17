@@ -1,0 +1,21 @@
+.target {
+  /* Match the column height so the upstream TOC keeps its sticky scroll range. */
+  height: 100%;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.target:focus-visible {
+  outline: none;
+}
+
+.target:focus-visible > :global(.theme-doc-toc-desktop) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (max-width: 996px) {
+  .shortcut,
+  .target {
+    display: none;
+  }
+}
