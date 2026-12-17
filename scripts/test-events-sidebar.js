@@ -16,14 +16,19 @@ function getArchiveSlugs() {
     .sort();
 }
 
-function assertOverviewOnlySidebar(html) {
-  const sidebar = html.match(
-    /<nav\b[^>]* aria-label="Docs sidebar"[^>]*>(.*?)<\/nav>/s,
+function getNavigation(html, label) {
+  const escapedLabel = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const navigation = html.match(
+    new RegExp(`<nav\\b[^>]* aria-label="${escapedLabel}"[^>]*>(.*?)</nav>`, "s"),
   );
-  assert.ok(sidebar, "Expected a documentation sidebar");
+  assert.ok(navigation, `Expected a navigation landmark labeled "${label}"`);
+  return navigation[1];
+}
 
+function assertOverviewOnlySidebar(html) {
+  const sidebar = getNavigation(html, "Docs sidebar");
   const eventLinks = [
-    ...sidebar[1].matchAll(/<a\b[^>]* href="(\/docs\/events(?:\/[^"]*)?)"[^>]*>/g),
+    ...sidebar.matchAll(/<a\b[^>]* href="(\/docs\/events(?:\/[^"]*)?)"[^>]*>/g),
   ];
   assert.deepEqual(
     eventLinks.map(([, href]) => href),
@@ -32,7 +37,7 @@ function assertOverviewOnlySidebar(html) {
   );
   return {
     link: eventLinks[0][0],
-    listItem: sidebar[1].slice(0, eventLinks[0].index).match(/<li\b[^>]*>$/)?.[0],
+    listItem: sidebar.slice(0, eventLinks[0].index).match(/<li\b[^>]*>$/)?.[0],
   };
 }
 
@@ -50,20 +55,15 @@ test("an event page keeps its sidebar, Events breadcrumb, and previous and next 
   assert.match(listItem ?? "", /class="[^"]*\bactiveSection_/);
   assert.doesNotMatch(link, /aria-current=/);
 
-  const breadcrumbs = html.match(
-    /<nav\b[^>]* aria-label="Breadcrumbs"[^>]*>(.*?)<\/nav>/s,
-  );
-  assert.match(breadcrumbs?.[1] ?? "", /href="\/docs\/events\/"/);
+  const breadcrumbs = getNavigation(html, "Breadcrumbs");
+  assert.match(breadcrumbs, /href="\/docs\/events\/"/);
 
-  const pagination = html.match(
-    /<nav\b[^>]* aria-label="Docs pages navigation"[^>]*>(.*?)<\/nav>/s,
-  );
-  assert.ok(pagination, "Expected event pagination");
+  const pagination = getNavigation(html, "Docs pages navigation");
   const archivePaths = new Set(slugs.map((event) => `/docs/events/${event}`));
   archivePaths.delete(`/docs/events/${slug}`);
   const neighbors = [];
   for (const direction of ["prev", "next"]) {
-    const href = pagination[1].match(
+    const href = pagination.match(
       new RegExp(
         `<a\\b[^>]*class="[^"]*\\bpagination-nav__link--${direction}\\b[^"]*"[^>]* href="([^"]+)"`,
       ),
