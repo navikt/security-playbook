@@ -51,6 +51,59 @@
   --ifm-link-decoration: underline;
 }
 
+@media (max-width: 420px) {
+  .navbar:has(.navbar__search > .search-icon[aria-expanded="true"]) {
+    height: auto;
+  }
+
+  .navbar:has(.navbar__search > .search-icon[aria-expanded="true"])
+    .navbar__items:not(.navbar__items--right) {
+    min-height: calc(var(--ifm-navbar-height) - 2 * var(--ifm-navbar-padding-vertical));
+  }
+
+  .navbar:has(.navbar__search > .search-icon[aria-expanded="true"])
+    > .navbar__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Docusaurus positions the search container absolutely on mobile. */
+  .navbar__items--right > :has(> .navbar__search > .search-icon[aria-expanded="true"]) {
+    position: static;
+    width: 100%;
+    margin-block-start: 0.5rem;
+  }
+
+  .navbar__search:has(> .search-icon[aria-expanded="true"]) {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar__search > .search-icon[aria-expanded="true"] {
+    display: none;
+  }
+
+  .navbar .navbar__search .search-bar-expanded {
+    width: 100%;
+  }
+
+  .navbar__search:has(> .search-icon[aria-expanded="true"]) > .algolia-autocomplete {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Override the plugin's fixed mobile offset now that the input is on row two. */
+  .navbar:has(.navbar__search > .search-icon[aria-expanded="true"])
+    .navbar__search .algolia-autocomplete .ds-dropdown-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 100%;
+    max-width: none;
+  }
+}
+
 .docusaurus-highlight-code-line {
   background-color: rgb(72, 77, 91);
   display: block;

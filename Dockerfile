@@ -5,6 +5,7 @@ ENV PATH="$PNPM_HOME:$PATH"
 ENV CI=true
 RUN corepack enable
 COPY .npmrc pnpm-workspace.yaml package.json pnpm-lock.yaml ./
+COPY patches/ ./patches/
 RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm run build

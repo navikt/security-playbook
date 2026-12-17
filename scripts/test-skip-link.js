@@ -1,10 +1,9 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const { join } = require("node:path");
 const test = require("node:test");
+const { readBuiltPage } = require("./read-built-page");
 
 test("the built homepage skip link targets the focusable main landmark", () => {
-  const homepage = readFileSync(join(__dirname, "../build/index.html"), "utf8");
+  const homepage = readBuiltPage();
   const [, target] =
     homepage.match(
       /<a\b[^>]*\shref="#([^"]+)"[^>]*>Hopp til hovedinnhold<\/a>/,
@@ -20,10 +19,7 @@ test("the built homepage skip link targets the focusable main landmark", () => {
 });
 
 test("the built docs offer an early jump to the focusable desktop TOC", () => {
-  const doc = readFileSync(
-    join(__dirname, "../build/docs/verktoy/dependabot/index.html"),
-    "utf8",
-  );
+  const doc = readBuiltPage("docs/verktoy/dependabot");
   const article = doc.match(/<article\b[^>]*>.*?<\/article>/s)?.[0];
   assert.ok(article, "Expected a documentation article");
 
@@ -44,9 +40,6 @@ test("the built docs offer an early jump to the focusable desktop TOC", () => {
 });
 
 test("the built docs omit the TOC shortcut on pages without a TOC", () => {
-  const doc = readFileSync(
-    join(__dirname, "../build/docs/om-nettverket/index.html"),
-    "utf8",
-  );
+  const doc = readBuiltPage("docs/om-nettverket");
   assert.doesNotMatch(doc, /Hopp til innholdsfortegnelsen/);
 });

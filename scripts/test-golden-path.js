@@ -1,12 +1,8 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const { join } = require("node:path");
 const test = require("node:test");
+const { readBuiltPage } = require("./read-built-page");
 
-const html = readFileSync(
-  join(__dirname, "../build/docs/goldenpath/index.html"),
-  "utf8",
-);
+const html = readBuiltPage("docs/goldenpath");
 const list = html.match(/<ol class="list_[^"]+">(.*?)<\/ol>/s);
 assert.ok(list, "Expected the Golden Path recipe list");
 const recipes = list[1].split(/<li class="row_[^"]+">/).slice(1);

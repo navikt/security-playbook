@@ -22,6 +22,7 @@ module.exports = {
   plugins: [
     require.resolve("./src/plugins/events-plugin"),
     require.resolve("./src/plugins/cyclonedx-plugin"),
+    require.resolve("./src/plugins/search-adapter"),
     [
       require.resolve("docusaurus-lunr-search"),
       {

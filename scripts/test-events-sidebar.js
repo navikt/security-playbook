@@ -1,12 +1,14 @@
 const assert = require("node:assert/strict");
-const { readdirSync, readFileSync } = require("node:fs");
+const { readdirSync } = require("node:fs");
 const { join } = require("node:path");
 const test = require("node:test");
+const { buildDir, readBuiltPage } = require("./read-built-page");
 
-const eventsDir = join(__dirname, "../build/docs/events");
+const eventsRoute = "docs/events";
+const eventsDir = join(buildDir, eventsRoute);
 
 function readEventPage(slug = "") {
-  return readFileSync(join(eventsDir, slug, "index.html"), "utf8");
+  return readBuiltPage(join(eventsRoute, slug));
 }
 
 function getArchiveSlugs() {

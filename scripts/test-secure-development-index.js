@@ -1,7 +1,6 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
-const { join } = require("node:path");
 const test = require("node:test");
+const { readBuiltPage } = require("./read-built-page");
 
 const topicIds = [
   "risiko",
@@ -14,10 +13,7 @@ const topicIds = [
 ];
 
 test("the guide index links to all seven focusable topic headings above their guide titles", () => {
-  const html = readFileSync(
-    join(__dirname, "../build/docs/sikker-utvikling/index.html"),
-    "utf8",
-  );
+  const html = readBuiltPage("docs/sikker-utvikling");
   const nav = html.match(
     /<nav\b[^>]* aria-labelledby="topic-index-label"[^>]*>(.*?)<\/nav>/s,
   );

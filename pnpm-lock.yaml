@@ -17,6 +17,9 @@ overrides:
   tinypool@<=2.1.0: ^2.1.1
   uuid@<11.1.1: ^11.1.1
 
+patchedDependencies:
+  docusaurus-lunr-search@3.6.0: 706fab7189d58622baa538d5c58b9cd43bf461d1a486a5e7bdf2ad5dcd1b670b
+
 importers:
 
   .:
@@ -47,7 +50,7 @@ importers:
         version: 2.1.1
       docusaurus-lunr-search:
         specifier: 3.6.0
-        version: 3.6.0(@docusaurus/core@3.10.2(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 3.6.0(patch_hash=706fab7189d58622baa538d5c58b9cd43bf461d1a486a5e7bdf2ad5dcd1b670b)(@docusaurus/core@3.10.2(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       gray-matter:
         specifier: 4.0.3
         version: 4.0.3
@@ -7411,10 +7414,10 @@ snapshots:
     dependencies:
       postcss: 8.5.26
 
-  '@cyclonedx/cyclonedx-library@10.1.1(ajv-formats-draft2019@1.6.1(ajv@8.20.0))(ajv-formats@3.0.1)(ajv@8.20.0)(libxmljs2@0.37.0(supports-color@8.1.1))(packageurl-js@2.0.1)(spdx-expression-parse@4.0.0)(xmlbuilder2@4.0.3)':
+  '@cyclonedx/cyclonedx-library@10.1.1(ajv-formats-draft2019@1.6.1(ajv@8.20.0))(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(libxmljs2@0.37.0(supports-color@8.1.1))(packageurl-js@2.0.1)(spdx-expression-parse@4.0.0)(xmlbuilder2@4.0.3)':
     optionalDependencies:
       ajv: 8.20.0
-      ajv-formats: 3.0.1
+      ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-formats-draft2019: 1.6.1(ajv@8.20.0)
       libxmljs2: 0.37.0(supports-color@8.1.1)
       packageurl-js: 2.0.1
@@ -7423,7 +7426,7 @@ snapshots:
 
   '@cyclonedx/webpack-plugin@5.3.3(supports-color@8.1.1)(webpack@5.108.4(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(html-minifier-terser@7.2.0)(postcss@8.5.26))':
     dependencies:
-      '@cyclonedx/cyclonedx-library': 10.1.1(ajv-formats-draft2019@1.6.1(ajv@8.20.0))(ajv-formats@3.0.1)(ajv@8.20.0)(libxmljs2@0.37.0(supports-color@8.1.1))(packageurl-js@2.0.1)(spdx-expression-parse@4.0.0)(xmlbuilder2@4.0.3)
+      '@cyclonedx/cyclonedx-library': 10.1.1(ajv-formats-draft2019@1.6.1(ajv@8.20.0))(ajv-formats@3.0.1(ajv@8.20.0))(ajv@8.20.0)(libxmljs2@0.37.0(supports-color@8.1.1))(packageurl-js@2.0.1)(spdx-expression-parse@4.0.0)(xmlbuilder2@4.0.3)
       normalize-package-data: 8.0.0
       packageurl-js: 2.0.1
       spdx-expression-parse: 4.0.0
@@ -7431,7 +7434,7 @@ snapshots:
       xmlbuilder2: 4.0.3
     optionalDependencies:
       ajv: 8.20.0
-      ajv-formats: 3.0.1
+      ajv-formats: 3.0.1(ajv@8.20.0)
       ajv-formats-draft2019: 1.6.1(ajv@8.20.0)
       libxmljs2: 0.37.0(supports-color@8.1.1)
     transitivePeerDependencies:
@@ -9397,8 +9400,8 @@ snapshots:
     optionalDependencies:
       ajv: 8.20.0
 
-  ajv-formats@3.0.1:
-    dependencies:
+  ajv-formats@3.0.1(ajv@8.20.0):
+    optionalDependencies:
       ajv: 8.20.0
     optional: true
 
@@ -10363,7 +10366,7 @@ snapshots:
     dependencies:
       '@leichtgewicht/ip-codec': 2.0.5
 
-  docusaurus-lunr-search@3.6.0(@docusaurus/core@3.10.2(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  docusaurus-lunr-search@3.6.0(patch_hash=706fab7189d58622baa538d5c58b9cd43bf461d1a486a5e7bdf2ad5dcd1b670b)(@docusaurus/core@3.10.2(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@docusaurus/core': 3.10.2(@mdx-js/react@3.1.1(@types/react@19.2.17)(react@19.3.1))(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(debug@4.4.3(supports-color@8.1.1))(html-minifier-terser@7.2.0)(postcss@8.5.26)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       autocomplete.js: 0.37.1

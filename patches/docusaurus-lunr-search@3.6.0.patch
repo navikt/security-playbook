@@ -1,0 +1,306 @@
+diff --git a/src/theme/SearchBar/DocSearch.js b/src/theme/SearchBar/DocSearch.js
+index 77a53de996397ba2334ce21c8682ae8fb39e4fb6..2c521e5166ded1625d20314f815fb0d322237e41 100644
+--- a/src/theme/SearchBar/DocSearch.js
++++ b/src/theme/SearchBar/DocSearch.js
+@@ -1,5 +1,5 @@
+ import Hogan from "hogan.js";
+-import LunrSearchAdapter from "./lunar-search";
++import LunrSearchAdapter from "@playbook/search-adapter";
+ import autocomplete from "autocomplete.js";
+ import templates from "./templates";
+ import utils from "./utils";
+@@ -16,7 +16,8 @@ class DocSearch {
+         autocompleteOptions = {
+             debug: false,
+             hint: false,
+-            autoselect: true
++            autoselect: true,
++            tabAutocomplete: false
+         },
+         transformData = false,
+         queryHook = false,
+@@ -86,16 +87,6 @@ class DocSearch {
+         if (enhancedSearchInput) {
+             DocSearch.bindSearchBoxEvent();
+         }
+-
+-        // Ctrl/Cmd + K should focus the search bar, emulating the Algolia search UI
+-        document.addEventListener('keydown',  (e) => {
+-            if ((e.ctrlKey || e.metaKey) && e.key == 'k') {
+-                this.input.focus();
+-
+-                // By default, using Ctrl + K in Chrome will open the location bar, so disable this
+-                e.preventDefault();
+-            }
+-        });
+     }
+ 
+     static injectSearchBox(input) {
+@@ -182,20 +173,11 @@ class DocSearch {
+             return utils.mergeKeyWithParent(hit, "hierarchy");
+         });
+ 
+-        // Group hits by category / subcategory
+-        let groupedHits = utils.groupBy(hits, "lvl0");
+-        $.each(groupedHits, (level, collection) => {
+-            const groupedHitsByLvl1 = utils.groupBy(collection, "lvl1");
+-            const flattenedHits = utils.flattenAndFlagFirst(
+-                groupedHitsByLvl1,
+-                "isSubCategoryHeader"
+-            );
+-            groupedHits[level] = flattenedHits;
+-        });
+-        groupedHits = utils.flattenAndFlagFirst(groupedHits, "isCategoryHeader");
+-
+-        // Translate hits into smaller objects to be send to the template
+-        return groupedHits.map(hit => {
++        // Mark category boundaries without moving suggestions out of relevance order.
++        return hits.map((hit, index) => {
++            const previous = hits[index - 1];
++            const isCategoryHeader = !previous || previous.lvl0 !== hit.lvl0;
++            const isSubCategoryHeader = isCategoryHeader || previous.lvl1 !== hit.lvl1;
+             const url = DocSearch.formatURL(hit);
+             const category = utils.getHighlightedValue(hit, "lvl0");
+             const subcategory = utils.getHighlightedValue(hit, "lvl1") || category;
+@@ -229,8 +211,8 @@ class DocSearch {
+                 isLvl1,
+                 isLvl2,
+                 isLvl1EmptyOrDuplicate,
+-                isCategoryHeader: hit.isCategoryHeader,
+-                isSubCategoryHeader: hit.isSubCategoryHeader,
++                isCategoryHeader,
++                isSubCategoryHeader,
+                 isTextOrSubcategoryNonEmpty,
+                 category,
+                 subcategory,
+diff --git a/src/theme/SearchBar/index.jsx b/src/theme/SearchBar/index.jsx
+index cf19eeb1e7b2a65f1b6f6b0e19e1f2090b54fde0..65910e3ae88c1436a0f859e557d3b581e67ee1ac 100644
+--- a/src/theme/SearchBar/index.jsx
++++ b/src/theme/SearchBar/index.jsx
+@@ -1,14 +1,22 @@
+ import React, { useRef, useCallback, useState, useEffect } from "react";
++import { flushSync } from "react-dom";
+ import clsx from "clsx";
+ import { useHistory } from "@docusaurus/router";
+ import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+ import { usePluginData } from '@docusaurus/useGlobalData';
+ import useIsBrowser from "@docusaurus/useIsBrowser";
+ import { HighlightSearchResults } from "./HighlightSearchResults";
++import "./styles.css";
++
++const compactSearchQuery = "(max-width: 420px)";
++const isCompactSearch = () => window.matchMedia(compactSearchQuery).matches;
++
+ const Search = props => {
+   const initialized = useRef(false);
+   const searchBarRef = useRef(null);
++  const toggleRef = useRef(null);
+   const [indexReady, setIndexReady] = useState(false);
++  const [expanded, setExpanded] = useState(false);
+   const history = useHistory();
+   const { siteConfig = {} } = useDocusaurusContext();
+   const pluginConfig = (siteConfig.plugins || []).find(plugin => Array.isArray(plugin) && typeof plugin[0] === "string" && plugin[0].includes("docusaurus-lunr-search"))
+@@ -86,16 +94,18 @@ const Search = props => {
+     }
+   };
+ 
+-  const toggleSearchIconClick = useCallback(
+-    e => {
+-      if (!searchBarRef.current.contains(e.target)) {
+-        searchBarRef.current.focus();
+-      }
++  const focusSearch = useCallback(() => {
++    if (isCompactSearch()) {
++      setExpanded(true);
++    }
++    searchBarRef.current.focus();
++  }, []);
+ 
+-      props.handleSearchBarToggle && props.handleSearchBarToggle(!props.isSearchBarExpanded);
+-    },
+-    [props.isSearchBarExpanded]
+-  );
++  const closeCompactSearch = () => {
++    // Reveal the toggle before moving focus back to it.
++    flushSync(() => setExpanded(false));
++    toggleRef.current.focus();
++  };
+ 
+   let placeholder
+   if (isBrowser) {
+@@ -104,24 +114,73 @@ const Search = props => {
+       'Search ⌘+K' : 'Search Ctrl+K'
+   }
+ 
+-  // auto focus search bar on page load
+   useEffect(() => {
+-    if (props.autoFocus && indexReady) {
++    if (expanded && document.activeElement !== searchBarRef.current) {
+       searchBarRef.current.focus();
+     }
+-  }, [indexReady]);
++  }, [expanded]);
++
++  useEffect(() => {
++    if (!indexReady) {
++      return;
++    }
++
++    const layout = window.matchMedia(compactSearchQuery);
++    const preserveFocus = () => {
++      if (layout.matches) {
++        setExpanded(document.activeElement === searchBarRef.current);
++      } else {
++        if (document.activeElement === toggleRef.current) {
++          searchBarRef.current.focus();
++        }
++        setExpanded(false);
++      }
++    };
++    const handleShortcut = (event) => {
++      if ((event.ctrlKey || event.metaKey) && event.key === "k") {
++        event.preventDefault();
++        focusSearch();
++      }
++    };
++    document.addEventListener("keydown", handleShortcut);
++    layout.addEventListener("change", preserveFocus);
++    return () => {
++      document.removeEventListener("keydown", handleShortcut);
++      layout.removeEventListener("change", preserveFocus);
++    };
++  }, [indexReady, focusSearch]);
++
++  useEffect(() => {
++    if (props.autoFocus && indexReady) {
++      focusSearch();
++    }
++  }, [props.autoFocus, indexReady, focusSearch]);
+ 
+   return (
+-    <div className="navbar__search" key="search-box">
+-      <span
+-        aria-label="expand searchbar"
+-        role="button"
+-        className={clsx("search-icon", {
+-          "search-icon-hidden": props.isSearchBarExpanded
+-        })}
+-        onClick={toggleSearchIconClick}
+-        onKeyDown={toggleSearchIconClick}
+-        tabIndex={0}
++    <div
++      className="navbar__search"
++      key="search-box"
++      onBlur={(event) => {
++        if (!event.currentTarget.contains(event.relatedTarget)) {
++          setExpanded(false);
++        }
++      }}
++      onKeyDown={(event) => {
++        if (event.key === "Escape" && expanded && isCompactSearch()) {
++          event.preventDefault();
++          closeCompactSearch();
++        }
++      }}
++    >
++      <button
++        type="button"
++        aria-label="Search"
++        aria-expanded={expanded}
++        aria-controls="search_input_react"
++        className="search-icon"
++        ref={toggleRef}
++        disabled={!indexReady}
++        onClick={focusSearch}
+       />
+       <input
+         id="search_input_react"
+@@ -130,13 +189,10 @@ const Search = props => {
+         aria-label="Search"
+         className={clsx(
+           "navbar__search-input",
+-          { "search-bar-expanded": props.isSearchBarExpanded },
+-          { "search-bar": !props.isSearchBarExpanded }
++          expanded ? "search-bar-expanded" : "search-bar"
+         )}
+         onClick={loadAlgolia}
+         onMouseOver={loadAlgolia}
+-        onFocus={toggleSearchIconClick}
+-        onBlur={toggleSearchIconClick}
+         ref={searchBarRef}
+         disabled={!indexReady}
+       />
+diff --git a/src/theme/SearchBar/styles.css b/src/theme/SearchBar/styles.css
+index 047517ec00a621237cbca2fec9f86303c25b2f3f..d47de2c401319b24c7f672268a92494d0c71564c 100644
+--- a/src/theme/SearchBar/styles.css
++++ b/src/theme/SearchBar/styles.css
+@@ -6,35 +6,40 @@
+  */
+ 
+ .search-icon {
++  background-color: transparent;
+   background-image: var(--ifm-navbar-search-input-icon);
+-  height: auto;
+-  width: 24px;
++  border: 0;
++  border-radius: 4px;
++  height: 2rem;
++  width: 2rem;
+   cursor: pointer;
+-  padding: 8px;
+-  line-height: 32px;
+   background-repeat: no-repeat;
+   background-position: center;
+   display: none;
+ }
+ 
+-.search-icon-hidden {
+-  visibility: hidden;
++/* Keep focus intact until the media query change handler runs. */
++.search-icon:focus {
++  display: inline-block;
++}
++
++.search-icon:focus-visible,
++.navbar__search .navbar__search-input:focus-visible {
++  outline: 2px solid var(--ifm-color-primary);
++  outline-offset: 2px;
+ }
+ 
+-@media (max-width: 360px) {
++@media (max-width: 420px) {
+-  .search-bar {
+-    width: 0 !important;
+-    background: none !important;
+-    padding: 0 !important;
+-    transition: none !important;
++  .search-icon {
++    display: inline-block;
++    vertical-align: middle;
+   }
+ 
+-  .search-bar-expanded {
+-    width: 9rem !important;
++  .navbar__search .search-bar:not(:focus) {
++    display: none;
+   }
+ 
+-  .search-icon {
+-    display: inline;
+-    vertical-align: sub;
++  .navbar__search .search-bar-expanded {
++    width: 9rem;
+   }
+ }
+diff --git a/src/theme/SearchBar/templates.js b/src/theme/SearchBar/templates.js
+index e393957325d3e8835df5b87f99c437c5b42216e5..490ea4ee0ff0dfa4c50f66044eedf6f6f4bac22f 100644
+--- a/src/theme/SearchBar/templates.js
++++ b/src/theme/SearchBar/templates.js
+@@ -12,6 +12,7 @@ const templates = {
+     "
+     aria-label="Link to the result"
+     href="{{{url}}}"
++    tabindex="-1"
+     >
+     <div class="${suggestionPrefix}--category-header">
+         <span class="${suggestionPrefix}--category-header-lvl0">{{{category}}}</span>

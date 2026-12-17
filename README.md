@@ -58,6 +58,17 @@ pnpm run build
 pnpm run serve
 ```
 
+### Søk i navigasjonslinjen
+
+Playbookens regler for eksakte treff, rangering, duplikater og tekstutdrag ligger i `src/search/relevance.js`. Kjør `pnpm run test:search-relevance` for å teste reglene uten Docusaurus eller Lunr. Etter et produksjonsbygg sjekker `pnpm run test:navbar-search` blant annet at visningen beholder rekkefølgen fra søket.
+
+Vi bruker fortsatt [en pnpm-patch](patches/docusaurus-lunr-search@3.6.0.patch) for `docusaurus-lunr-search`:
+
+| Endring | Hvorfor den trengs, og når den kan fjernes |
+| --- | --- |
+| `DocSearch.js`: adapter og rekkefølge | Pluginen oppretter sin egen adapter og grupperer treff på nytt før visning. `transformData` kjøres først etter søket og kan ikke hente kandidater som allerede er utelatt. Fjern endringen når pluginen lar oss bytte adapter og beholde treffrekkefølgen. |
+| `index.jsx`, `styles.css`, `DocSearch.js` og `templates.js`: tastatur og fokus | Endringene kobler den kompakte søkeknappen til søkefeltets fokus og lastetilstand, og hindrer at forslagene tar over Tab-navigasjonen. Docusaurus merker `SearchBar` som `Unsafe` for swizzling. En wrapper får ikke tilgang til fokusreferansene og lastetilstanden, og en full overstyring ville kopiert koden for lasting og navigasjon. Fjern disse endringene når pluginen gir tilsvarende tastatur- og fokusoppførsel eller lar oss styre den uten å kopiere implementasjonen. |
+
 ### Kategorier for sikker utvikling
 
 `src/secure-development-sidebar.js` definerer kategoriene og rekkefølgen for
