@@ -70,27 +70,27 @@ module.exports = {
           to: "/docs/",
           activeBaseRegex: "^/docs/$",
           position: "left",
-          label: "Hva er dette? 📚",
+          label: "Hva er dette?",
         },
         {
           href: "/docs/sikker-utvikling/",
           position: "left",
-          label: "Kom i gang 🚀",
+          label: "Kom i gang",
         },
         {
           href: "/docs/verktoy/",
           position: "left",
-          label: "Verktøy 🧰",
+          label: "Verktøy",
         },
         {
           href: "/docs/events/",
           position: "left",
-          label: "Arrangementer 🎉",
+          label: "Arrangementer",
         },
         {
           href: "/docs/goldenpath/",
           position: "left",
-          label: "Golden Path 📣",
+          label: "Golden Path",
         },
         {
           href: "https://github.com/navikt/security-playbook",

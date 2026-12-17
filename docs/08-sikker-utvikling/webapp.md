@@ -1,6 +1,6 @@
 ---
 title: Webapps på internett
-description: 🌐 Sikre webapps på internett er ikke lett.
+description: Sikre webapps på internett er ikke lett.
 ---
 
 Når man skal lage en app som skal være tilgjengelig på internett så kan det fort bli overveldende å tenke på hva man bør implementere i appen sin og hva som evt. håndteres av plattformen mtp sikkerhet.

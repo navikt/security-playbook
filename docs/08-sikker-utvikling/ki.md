@@ -1,6 +1,6 @@
 ---
 title: KI/AI-sikkerhet
-description: 🤔 Tenk selv, også når maskiner tenker for deg. 🤖
+description: Tenk selv, også når maskiner tenker for deg.
 ---
 
 ## Ansvar

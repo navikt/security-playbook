@@ -1,6 +1,6 @@
 ---
 title: Applikasjonslogging
-description: 🪵 God logging holder deg unna jogging.
+description: God logging holder deg unna jogging.
 ---
 
 Nais-plattformen tilbyr et [standard opplegg](https://doc.nais.io/observability/) for "observability" hvor logger er en av grunnpilarene. `stdout` fra alle pods skrapes og sendes til [Grafana Loki](https://grafana.nav.cloud.nais.io/) eller [Elasticsearch](https://logs.adeo.no). Det anbefales å logge i JSON-formatet som støttes av flere rammeverk, f.eks. [LogBack](https://github.com/logstash/logstash-logback-encoder) og [winston](https://www.npmjs.com/package/winston).
